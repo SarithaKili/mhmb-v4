@@ -1,0 +1,38 @@
+/* Layout */
+.settings-container {
+    display: flex;
+    height: 100vh;
+    background: linear-gradient(to right, #304674, #B2CBDE);
+  }
+  
+  
+  /* Settings Content */
+  .settings-content {
+    flex-grow: 1;
+    padding: 40px;
+  }
+  
+  .settings-item {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 10px;
+    color: #12153D;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-size: 24px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+  }
+  
+  .settings-item:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  .settings-icon {
+    width: 30px;
+    height: 30px;
+  }
+  

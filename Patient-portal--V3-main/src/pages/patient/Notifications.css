@@ -1,0 +1,302 @@
+/* Notifications.css */
+.notifications-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #304674 0%, #B2CBDE 100%); 
+  min-height: calc(100vh - 120px); /* Adjust for Header/Footer */
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header */
+.notifications-header {
+  width: 90%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+/* Notification List */
+.notifications-list {
+  width: 90%;
+  max-width: 900px;
+}
+
+.no-notifications {
+  font-size: 20px;
+  opacity: 0.8;
+  text-align: center;
+}
+
+/* Notification Item */
+.notification-item {
+  background: rgba(255, 255, 255, 0.15); /* Glassmorphism */
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.notification-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+
+.notification-item.unread {
+  border-left: 5px solid rgba(255, 77, 77, 0.8);
+}
+
+.notification-item.urgent {
+  background: rgba(255, 77, 77, 0.2);
+}
+
+.notification-item.prescription {
+  background: rgba(60, 161, 161, 0.2);
+}
+
+.notif-icon {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.9);
+  animation: ring 1.6s ease-in-out infinite;
+}
+
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+}
+
+.notif-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.notif-content p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+
+.notif-footer {
+  font-size: 16px;
+  opacity: 0.75;
+}
+
+/* Floating Action Button (FAB) */
+.fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.fab:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.1);
+}
+
+.fab-icon {
+  font-size: 24px;
+  color: white;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 25px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.modal-content.urgent {
+  border-color: rgba(255, 77, 77, 0.8);
+  background: rgba(255, 77, 77, 0.2);
+}
+
+.modal-content.prescription {
+  border-color: rgba(97, 165, 194, 0.8);
+  background: rgba(97, 165, 194, 0.2);
+}
+
+.modal-content:hover {
+  transform: scale(1.02);
+}
+
+.close-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.close-icon:hover {
+  color: rgba(255, 77, 77, 0.9);
+  transform: rotate(90deg);
+}
+
+.modal-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 15px;
+}
+
+.modal-footer {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .notifications-page {
+    padding: 20px 15px;
+  }
+
+  .notifications-header,
+  .notifications-list {
+    width: 95%;
+  }
+
+  .notifications-header h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .notification-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .notif-icon {
+    font-size: 20px;
+  }
+
+  .notif-content h3 {
+    font-size: 18px;
+  }
+
+  .notif-content p {
+    font-size: 13px;
+  }
+
+  .notif-footer {
+    font-size: 14px;
+  }
+
+  .fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fab-icon {
+    font-size: 20px;
+  }
+
+  .modal-content {
+    padding: 20px;
+    max-width: 400px;
+  }
+
+  .modal-content h2 {
+    font-size: 20px;
+  }
+
+  .modal-content p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notifications-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .back-icon {
+    font-size: 24px;
+  }
+
+  .notifications-header h2 {
+    font-size: 22px;
+  }
+
+  .notification-item {
+    padding: 10px;
+  }
+
+  .notif-content h3 {
+    font-size: 14px;
+  }
+
+  .notif-content p {
+    font-size: 12px;
+  }
+
+  .modal-content {
+    max-width: 90%;
+    padding: 15px;
+  }
+
+  .modal-content h2 {
+    font-size: 18px;
+  }
+
+  .modal-content p {
+    font-size: 13px;
+  }
+
+  .modal-footer {
+    font-size: 12px;
+  }
+
+  .close-icon {
+    font-size: 20px;
+  }
+}

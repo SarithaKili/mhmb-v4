@@ -1,0 +1,165 @@
+/* BloodPressure.css */
+.blood-pressure-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #304674 0%, #B2CBDE 100%); /* Matches HeartRate */
+    min-height: calc(100vh - 120px); /* Adjust for Header/Footer */
+    color: white;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .blood-pressure-container {
+    width: 90%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.15); /* Glassmorphism */
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    margin: 20px 0;
+    transition: transform 0.3s ease;
+  }
+  
+  .blood-pressure-container:hover {
+    transform: translateY(-3px); /* Subtle lift */
+  }
+  
+  .blood-pressure-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .blood-pressure-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  
+  .current-bp {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .current-bp:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.02);
+  }
+  
+  .bp-icon {
+    width: 36px;
+    height: 36px;
+    animation: pulse 1.6s ease-in-out infinite; /* Matches HeartRate animation */
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  
+  .bp-text {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  .bp-graph {
+    height: 280px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background 0.3s ease;
+  }
+  
+  .bp-graph:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .bp-footer {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .blood-pressure-container {
+      width: 95%;
+      padding: 25px;
+    }
+  
+    .blood-pressure-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+  
+    .blood-pressure-header h2 {
+      font-size: 24px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .blood-pressure-page {
+      padding: 20px 15px;
+    }
+  
+    .blood-pressure-container {
+      padding: 20px;
+    }
+  
+    .current-bp {
+      padding: 10px 15px;
+    }
+  
+    .bp-text {
+      font-size: 18px;
+    }
+  
+    .bp-icon {
+      width: 32px;
+      height: 32px;
+    }
+  
+    .bp-graph {
+      height: 240px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .blood-pressure-header h2 {
+      font-size: 22px;
+    }
+  
+    .bp-text {
+      font-size: 16px;
+    }
+  
+    .bp-icon {
+      width: 28px;
+      height: 28px;
+    }
+  
+    .bp-graph {
+      height: 200px;
+    }
+  
+    .bp-footer {
+      font-size: 12px;
+    }
+  }

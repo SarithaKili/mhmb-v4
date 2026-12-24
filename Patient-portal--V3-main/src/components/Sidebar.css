@@ -1,0 +1,87 @@
+/* Sidebar Styles */
+.sidebar {
+  width: 250px;
+  background-color: #B2CBDE;
+  transition: width 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.sidebar.closed {
+  width: 60px;
+}
+
+.sidebar .profile-section {
+  text-align: center;
+  padding: 20px;
+}
+
+.sidebar.closed .profile-section {
+  display: none;
+}
+
+/* Menu toggle */
+.menu-toggle {
+  cursor: pointer;
+  padding: 10px;
+  text-align: right;
+}
+
+.menu-toggle img {
+  width: 30px;
+}
+
+/* Sidebar nav */
+.sidebar nav ul {
+  list-style: none;
+  padding-left: 10px;
+}
+
+.sidebar nav ul li {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.sidebar nav ul li img {
+  width: 30px;
+  height: 30px;
+  margin-right: 12px;
+}
+
+.sidebar.closed nav ul li {
+  justify-content: center;
+}
+
+.sidebar.closed nav ul li span {
+  display: none;
+}
+
+/* Media Query for Small Screens */
+@media screen and (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    height: 100vh;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    background-color: #B2CBDE;
+    transition: transform 0.3s ease;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 101;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+  }
+}
